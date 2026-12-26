@@ -1,0 +1,29 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "jsx": "react-jsx",
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "resolveJsonModule": true,
+    "noEmit": true,
+    "types": ["node", "vitest/globals", "@testing-library/jest-dom"],
+    "paths": {
+      "rhf-form-studio/schema": ["./packages/schema/src/index.ts"],
+      "rhf-form-studio/react": ["./packages/react/src/index.ts"],
+      "rhf-form-studio/ui": ["./packages/ui/src/index.ts"],
+      "rhf-form-studio/builder": ["./packages/builder/src/index.ts"],
+      "@schema/*": ["./packages/schema/src/*"],
+      "@studio-react/*": ["./packages/react/src/*"],
+      "@studio-ui/*": ["./packages/ui/src/*"],
+      "@builder/*": ["./packages/builder/src/*"],
+      "@playground/*": ["./apps/playground/src/*"],
+      "@examples/*": ["./examples/*"]
+    },
+    "allowImportingTsExtensions": true
+  },
+  "include": ["packages", "apps", "tests", "*.ts", "examples"]
+}

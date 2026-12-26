@@ -1,0 +1,35 @@
+name: quality
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: quality-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - name: Unit, integration and mandatory consumer regressions
+        run: npm run test:coverage
+      - run: npm run test:hooks
+      - run: npm run build
+      - name: Mandatory built-package consumer regressions
+        run: npm run test:consumer
+      - run: npx playwright install --with-deps chromium
+      # This shared form library always runs its consumer + browser regressions.
+      - run: npm run test:browser
+      - name: Installed tarball in production Next SSR and hydration
+        run: npm run test:next
+      - name: Verify CI did not rewrite tracked files
+        run: git diff --exit-code

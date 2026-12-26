@@ -1,0 +1,9 @@
+{
+  "name": "rhf-form-studio-playground",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "rhf-form-studio": "file:../.."
+  }
+}
